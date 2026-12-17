@@ -1,23 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
 
-// Only public profiles here. Add an email address only if you want it on the open web.
 const links = [
-  { label: 'GitHub', href: 'https://github.com/CharlieReiney5' },
-  // { label: 'LinkedIn', href: 'https://www.linkedin.com/in/YOUR-HANDLE' },
+  { label: 'Email', text: 'charliereiney@gmail.com', href: 'mailto:charliereiney@gmail.com' },
+  {
+    label: 'LinkedIn',
+    text: 'linkedin.com/in/charlie-reiney',
+    href: 'https://www.linkedin.com/in/charlie-reiney',
+  },
+  { label: 'GitHub', text: 'github.com/CharlieReiney5', href: 'https://github.com/CharlieReiney5' },
 ];
 ---
 
 <Base title="Contact" description="How to reach Charlie Reiney.">
   <h1>Contact</h1>
-  <p class="lede">The best way to reach me is through one of these:</p>
-  <ul class="contact-list">
+  <p class="lede">I'm glad to hear about roles, projects or anything on this site.</p>
+  <dl class="contact-list">
     {
-      links.map(({ label, href }) => (
-        <li>
-          <a href={href}>{label}</a>
-        </li>
+      links.map(({ label, text, href }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>
+            <a href={href}>{text}</a>
+          </dd>
+        </div>
       ))
     }
-  </ul>
+  </dl>
 </Base>

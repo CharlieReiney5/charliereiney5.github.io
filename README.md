@@ -35,6 +35,10 @@ order: 5              # sort position
 
 The page at `/projects/<slug>` is generated automatically.
 
+## Edit the resume
+
+Resume text lives in `src/data/resume.ts`; the page layout reads from it. To offer a PDF, add `public/resume.pdf` and set `hasPdf` to `true` in `src/pages/resume.astro`.
+
 ## License
 
 Code is MIT licensed (see `LICENSE`). Written content © Charlie Reiney.

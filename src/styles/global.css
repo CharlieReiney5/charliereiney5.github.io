@@ -231,5 +231,74 @@ main {
   text-decoration: none;
 }
 .contact-list {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
+}
+.contact-list div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+.contact-list dt {
+  color: var(--muted);
+}
+.contact-list dd {
+  margin: 0;
+}
+
+/* Resume */
+.resume {
+  max-width: 48rem;
+  margin-bottom: calc(var(--space) * 2);
+}
+.resume h2 {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3rem;
+}
+.position {
+  margin-bottom: calc(var(--space) * 1.5);
+}
+.position h3 {
+  margin: 0;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+.role {
+  margin-top: 0.75rem;
+}
+.role-title {
+  font-style: italic;
+  margin: 0;
+}
+.role ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+.role li + li {
+  margin-top: 0.3rem;
+}
+.skills div {
+  display: grid;
+  grid-template-columns: minmax(10rem, 14rem) 1fr;
+  gap: 1rem;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+.skills dt {
+  font-weight: 600;
+}
+.skills dd {
+  margin: 0;
+}
+@media (max-width: 40rem) {
+  .skills div,
+  .contact-list div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }

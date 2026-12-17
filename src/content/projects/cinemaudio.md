@@ -3,7 +3,7 @@ title: cinemaudio
 summary: An open-source agentic pipeline, built on LangGraph, that adapts books and nonfiction into multi-voice audio with a musical score and sound effects.
 stack: [Python 3.12, LangGraph, LangChain Core, Pydantic, JSON Schema, pytest, Ruff, mypy]
 status: In progress
-# repo: https://github.com/CharlieReiney5/cinemaudio  (add once the repo is public)
+repo: https://github.com/CharlieReiney5/cinemaudio
 order: 2
 ---
 
