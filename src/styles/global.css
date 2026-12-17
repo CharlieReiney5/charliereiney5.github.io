@@ -302,3 +302,14 @@ main {
     gap: 0;
   }
 }
+
+.resume-head .summary {
+  max-width: 42rem;
+  margin-top: 1rem;
+}
+.resume-projects {
+  padding-left: 1.25rem;
+}
+.resume-projects li + li {
+  margin-top: 0.4rem;
+}

@@ -1,7 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import PositionBlock from '../components/PositionBlock.astro';
-import { education, experience, headline, leadership, location, skills } from '../data/resume';
+import {
+  education,
+  experience,
+  focus,
+  headline,
+  leadership,
+  location,
+  projects,
+  skills,
+  summary,
+} from '../data/resume';
 
 // To offer a PDF, put it at public/resume.pdf and set this to true.
 const hasPdf = false;
@@ -11,12 +21,30 @@ const hasPdf = false;
   <header class="resume-head">
     <h1>Resume</h1>
     <p class="lede">{headline} · {location}</p>
+    <p class="muted">{focus}</p>
+    <p class="summary">{summary}</p>
     {hasPdf && <a class="button" href="/resume.pdf">Download PDF</a>}
   </header>
 
   <section class="resume" aria-labelledby="exp">
     <h2 id="exp">Experience</h2>
     {experience.map((position) => <PositionBlock position={position} />)}
+  </section>
+
+  <section class="resume" aria-labelledby="proj">
+    <h2 id="proj">Projects</h2>
+    <ul class="resume-projects">
+      {
+        projects.map(({ name, href, text }) => (
+          <li>
+            <a href={href}>
+              <strong>{name}</strong>
+            </a>
+            : {text}
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="resume" aria-labelledby="lead">
