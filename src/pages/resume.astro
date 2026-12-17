@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+
+// To offer a PDF, put it at public/resume.pdf and set this to true.
+const hasPdf = false;
+---
+
+<Base title="Resume" description="Experience and skills of Charlie Reiney.">
+  <h1>Resume</h1>
+  {hasPdf && <p><a class="button" href="/resume.pdf">Download PDF</a></p>}
+
+  <section class="prose">
+    <h2>Experience</h2>
+    <p class="muted">Roles, dates and results go here.</p>
+
+    <h2>Skills</h2>
+    <ul>
+      <li>Experimentation: A/B and multivariate testing, significance testing, test design</li>
+      <li>Adaptive optimization: multi-armed and contextual bandits, Thompson sampling</li>
+      <li>Digital marketing partnerships and website customer experience</li>
+      <li>Building software: TypeScript, React, Astro, Python, Supabase, GitHub Actions</li>
+    </ul>
+  </section>
+</Base>

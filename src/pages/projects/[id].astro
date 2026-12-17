@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getProjects } from '../../lib/projects';
+
+// One static page per Markdown file, generated at build time.
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, summary, stack, status, repo, live } = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={title} description={summary}>
+  <p class="back"><a href="/projects">← All projects</a></p>
+  <article class="prose">
+    <h1>{title}</h1>
+    <p class="meta">
+      <span class="badge" data-status={status}>{status}</span>
+      {live && <a href={live}>Live site</a>}
+      {repo && <a href={repo}>Code on GitHub</a>}
+      {!live && !repo && <span class="muted">Links coming soon</span>}
+    </p>
+    <ul class="tags" aria-label="Tech stack">
+      {stack.map((item) => <li>{item}</li>)}
+    </ul>
+    <Content />
+  </article>
+</Base>

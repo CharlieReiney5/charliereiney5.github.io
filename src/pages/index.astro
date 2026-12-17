@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects } from '../lib/projects';
+
+const featured = (await getProjects()).filter((p) => p.data.featured);
+---
+
+<Base>
+  <section class="hero">
+    <h1>Charlie Reiney</h1>
+    <p class="lede">
+      I manage digital marketing partnerships and run the experiments behind them, from A/B tests to
+      bandit algorithms that improve customer experience on the web. On the side I build software.
+    </p>
+    <p class="hero-links">
+      <a class="button" href="/projects">See my projects</a>
+      <a class="button secondary" href="/resume">Resume</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="featured-heading">
+    <h2 id="featured-heading">Featured projects</h2>
+    <div class="grid">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+</Base>
