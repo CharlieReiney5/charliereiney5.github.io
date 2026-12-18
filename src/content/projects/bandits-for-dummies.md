@@ -4,7 +4,8 @@ summary: Hands-on lessons on multi-armed bandits, from a game where you play the
 stack: [JavaScript, HTML, CSS, Canvas charts, Thompson sampling]
 status: In progress
 repo: https://github.com/CharlieReiney5/charlie-toybox
-# live:  (add once the lessons are hosted)
+live: https://charliereiney5.github.io/charlie-toybox/bandits-for-dummies/
+liveLabel: Play it
 featured: true
 order: 1
 ---

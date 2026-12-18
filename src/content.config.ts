@@ -16,6 +16,8 @@ const projects = defineCollection({
     // A project with neither shows as "links coming soon".
     repo: z.url().optional(),
     live: z.url().optional(),
+    // Text for the live link, e.g. "Play it" for a game. Defaults to "Live site".
+    liveLabel: z.string().default('Live site'),
     featured: z.boolean().default(false),
     order: z.number().int().default(100),
   }),
