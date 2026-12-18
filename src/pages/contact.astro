@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+
+const links = [
+  { label: 'Email', text: 'charliereiney@gmail.com', href: 'mailto:charliereiney@gmail.com' },
+  {
+    label: 'LinkedIn',
+    text: 'linkedin.com/in/charlie-reiney',
+    href: 'https://www.linkedin.com/in/charlie-reiney',
+  },
+  { label: 'GitHub', text: 'github.com/CharlieReiney5', href: 'https://github.com/CharlieReiney5' },
+];
+---
+
+<Base title="Contact" description="How to reach Charlie Reiney.">
+  <h1>Contact</h1>
+  <p class="lede">I'm glad to hear about roles, projects or anything on this site.</p>
+  <dl class="contact-list">
+    {
+      links.map(({ label, text, href }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>
+            <a href={href}>{text}</a>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</Base>

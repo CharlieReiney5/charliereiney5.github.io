@@ -1,0 +1,37 @@
+---
+import type { Position } from '../data/resume';
+
+interface Props {
+  position: Position;
+}
+
+const { position } = Astro.props;
+---
+
+<article class="position">
+  <div class="row">
+    <h3>{position.org}</h3>
+    <span class="muted">{position.dates}</span>
+  </div>
+  {
+    position.roles.map((role) => (
+      <div class="role">
+        <div class="row">
+          <p class="role-title">
+            {role.title}
+            {role.team && <span>, {role.team}</span>}
+          </p>
+          {position.roles.length > 1 && <span class="muted">{role.dates}</span>}
+          {position.roles.length === 1 && position.location && (
+            <span class="muted">{position.location}</span>
+          )}
+        </div>
+        <ul>
+          {role.bullets.map((bullet) => (
+            <li>{bullet}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</article>

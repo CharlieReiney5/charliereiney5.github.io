@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PositionBlock from '../components/PositionBlock.astro';
+import {
+  education,
+  experience,
+  focus,
+  headline,
+  leadership,
+  location,
+  projects,
+  skills,
+  summary,
+} from '../data/resume';
+
+// To offer a PDF, put it at public/resume.pdf and set this to true.
+const hasPdf = false;
+---
+
+<Base title="Resume" description="Experience, education and skills of Charlie Reiney.">
+  <header class="resume-head">
+    <h1>Resume</h1>
+    <p class="lede">{headline} · {location}</p>
+    <p class="muted">{focus}</p>
+    <p class="summary">{summary}</p>
+    {hasPdf && <a class="button" href="/resume.pdf">Download PDF</a>}
+  </header>
+
+  <section class="resume" aria-labelledby="exp">
+    <h2 id="exp">Experience</h2>
+    {experience.map((position) => <PositionBlock position={position} />)}
+  </section>
+
+  <section class="resume" aria-labelledby="proj">
+    <h2 id="proj">Projects</h2>
+    <ul class="resume-projects">
+      {
+        projects.map(({ name, href, text }) => (
+          <li>
+            <a href={href}>
+              <strong>{name}</strong>
+            </a>
+            : {text}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="resume" aria-labelledby="lead">
+    <h2 id="lead">Leadership & volunteer experience</h2>
+    {leadership.map((position) => <PositionBlock position={position} />)}
+  </section>
+
+  <section class="resume" aria-labelledby="edu">
+    <h2 id="edu">Education</h2>
+    <article class="position">
+      <div class="row">
+        <h3>{education.school}</h3>
+        <span class="muted">{education.dates}</span>
+      </div>
+      <div class="row">
+        <p class="role-title">{education.degree}</p>
+        <span class="muted">{education.location}</span>
+      </div>
+      <p>{education.notes}</p>
+    </article>
+  </section>
+
+  <section class="resume" aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    <dl class="skills">
+      {
+        skills.map(({ area, items }) => (
+          <div>
+            <dt>{area}</dt>
+            <dd>{items}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</Base>

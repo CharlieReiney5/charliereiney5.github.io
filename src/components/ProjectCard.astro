@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, stack, status, repo, live } = project.data;
+---
+
+<article class="card">
+  <div class="card-head">
+    <h3><a href={`/projects/${project.id}`}>{title}</a></h3>
+    <span class="badge" data-status={status}>{status}</span>
+  </div>
+  <p>{summary}</p>
+  <ul class="tags" aria-label="Tech stack">
+    {stack.map((item) => <li>{item}</li>)}
+  </ul>
+  <p class="card-links">
+    <a href={`/projects/${project.id}`}>Read more</a>
+    {live && <a href={live}>Live site</a>}
+    {repo && <a href={repo}>Code</a>}
+  </p>
+</article>
