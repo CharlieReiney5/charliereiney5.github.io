@@ -1,7 +1,7 @@
 ---
 title: Bandits for Dummies
-summary: Hands-on lessons on multi-armed bandits, from a game where you play the bandit to A/B tests, Thompson sampling and contextual bandits on a simulated website.
-stack: [JavaScript, HTML, CSS, Canvas charts, Thompson sampling]
+summary: Hands-on lessons on multi-armed bandits, from a game where you play the bandit to modules on digital marketing, clinical trials and network routing.
+stack: [JavaScript, HTML, CSS, Canvas charts, Thompson sampling, Node test runner, GitHub Actions]
 status: In progress
 repo: https://github.com/CharlieReiney5/charlie-toybox
 live: https://charliereiney5.github.io/charlie-toybox/bandits-for-dummies/
@@ -27,3 +27,5 @@ Two more modules show bandits outside marketing: adaptive allocation in clinical
 ## How it's built
 
 Each module is one HTML file with no build step and no dependencies. A shared script holds the Beta and Thompson-sampling helpers and the canvas charts, so every module draws regret and traffic-share charts the same way.
+
+A Node test suite checks the sampling and statistics helpers and the charts, and confirms that every page's scripts parse and only call helpers the shared script provides. GitHub Actions runs it on every pull request and push to main, and the site deploys straight from the main branch to GitHub Pages.
