@@ -16,7 +16,7 @@ An 8-sport pilot league of 10 to 12 managers drafts on January 31, 2027 and runs
 
 ## Progress
 
-The draft engine runs on the server, and a simulated 12-manager draft runs end to end through the real backend. Managers now have a draft lobby, where they count down to the draft, browse the pool with each entry's standings and recent results, build a private pick queue and name a stand-in. Sports pools and standings can be refreshed from live data providers for F1, the Premier League, college basketball, the NBA, NHL, pro tennis and golf, with hand entry and CSV upload as a fallback. The live draft room is built too: each manager sees who is on the clock and picks from their own phone, and the commissioner can pause the draft, undo or correct a pick, or pick for an absent manager. When the last pick goes in, every roster is saved in one step.
+The draft engine runs on the server, and a simulated 12-manager draft runs end to end through the real backend. Managers now have a draft lobby, where they count down to the draft, browse the pool with each entry's standings and recent results, build a private pick queue and name a stand-in. Sports pools and standings can be refreshed from live sports data providers, with hand entry and CSV upload for the sports that stay manual. The live draft room is built too: each manager sees who is on the clock and picks from their own phone, and the commissioner can pause the draft, undo or correct a pick, or pick for an absent manager. When the last pick goes in, every roster is saved in one step.
 
 ## How it's built
 
